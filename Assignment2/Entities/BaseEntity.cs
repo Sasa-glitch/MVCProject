@@ -1,6 +1,6 @@
 ﻿namespace Assignment2.Entities
 {
-    public class BaseClass
+    public class BaseEntity
     {
         public int Id { get; set; }
         public DateTime CreatedAt { get; set; }
