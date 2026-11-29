@@ -1,3 +1,8 @@
+using Assignment2.Contexts;
+using Assignment2.Repositories.Classes;
+using Assignment2.Repositories.Interfaces;
+using Microsoft.EntityFrameworkCore;
+
 namespace Assignment2
 {
     public class Program
@@ -8,6 +13,13 @@ namespace Assignment2
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+
+            builder.Services.AddDbContext<GymDbContext>(options =>
+            {
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
+            });
+
+            builder.Services.AddScoped<IPlanRepository, PlanRepository>();
 
             var app = builder.Build();
 
